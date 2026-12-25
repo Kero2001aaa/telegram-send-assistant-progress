@@ -93,12 +93,12 @@ footer{color:var(--ink2);font-size:12px;text-align:center;margin-top:8px}
 
 <script>
 var DATA = {
-  updated: "2026-12-25 18:41 بتوقيت القاهرة",
+  updated: "2026-12-25 21:07 بتوقيت القاهرة",
   phases: [
     {id:"P0", title:"المتطلبات والمعمارية", status:"done", desc:"حزمة P0 كاملة + قياس حقيقي لاستضافة Render Free. معتمدة منك 25 ديسمبر.", weight:1},
     {id:"P1", title:"الواجهة والنموذج التفاعلي", status:"done", desc:"نموذج تفاعلي لـ15 شاشة، عربي وإنجليزي، من 360px، بحالات تحميل وفراغ وخطأ ونجاح، وفحص axe-core. مقبول منك 25 ديسمبر.", weight:1},
     {id:"P2", title:"المستودع والأساس وCI", status:"done", desc:"المستودع الخاص telegram-send-assistant-instant: هيكل backend/worker/frontend، migrations لـ16 جدول، 7 اختبارات، وCI بأربع وظائف كلها خضراء على فرع p2-scaffold. لا دمج على main ولا نشر.", weight:1},
-    {id:"P3", title:"تكامل Telegram", status:"now", desc:"لم يبدأ. يحتاج تسجيل دخول منك (QR أو كود + 2FA) وبيانات API.", weight:0},
+    {id:"P3", title:"تكامل Telegram", status:"now", desc:"تم تسجيل الدخول على حسابك بنجاح، والجلسة محفوظة مشفرة ومُختبرة بعد إعادة التشغيل، وتم تحميل 200 محادثة وتصنيفها (199 مؤهلة، 189 تقبل صور، 10 نص فقط، 1 بوت). قراءة فقط — لا إرسال.", weight:0.85},
     {id:"P4", title:"مكتبات الصور والنصوص", status:"wait", desc:"لم يبدأ.", weight:0},
     {id:"P5", title:"محرك التركيب", status:"wait", desc:"لم يبدأ.", weight:0},
     {id:"P6", title:"محرك الإرسال الجماعي", status:"wait", desc:"لم يبدأ. لا إرسال حقيقي قبل موافقة مستقلة.", weight:0},
@@ -106,7 +106,7 @@ var DATA = {
     {id:"P8", title:"الإصدار والنشر", status:"wait", desc:"لم يبدأ. لا نشر إنتاجي قبل موافقة مستقلة.", weight:0},
     {id:"P9", title:"التشغيل والتحسين", status:"wait", desc:"لم يبدأ.", weight:0}
   ],
-  current: {phase:"P2", task:"P2 مسلّمة وبانتظار قبولك — CI أخضر على فرع p2-scaffold (commit 8cbe9b1)", last:"P2: المستودع + الأساس + CI أخضر", next:"قبولك لـP2 ثم البدء في P3 (تكامل Telegram، mock فقط لحد موافقة نطاق الإرسال)"},
+  current: {phase:"P3", task:"P3 مسلّمة وبانتظار قبولك — تسجيل دخول ناجح، جلسة مشفرة، 200 محادثة مصنّفة، CI أخضر على فرع p3-telegram", last:"P3: تكامل Telegram (قراءة فقط) + CI أخضر", next:"قبولك لـP3 ثم P4 (مكتبات الصور والنصوص)"},
   decisions: [],
   decided: [
     "لا سقف إرسال داخل البرنامج: أي عدد رسائل وأي حجم حملة (قرارك 25 ديسمبر).",
@@ -124,7 +124,7 @@ function render(){
   var pct=Math.round(got/total*100);
   document.getElementById("pct").textContent=pct+"%";
   document.getElementById("bar").style.width=pct+"%";
-  document.getElementById("pctnote").textContent="محسوبة من 10 مراحل، كل مرحلة وزنها متساوٍ، وداخل المرحلة تُقاس بمعايير قبولها. P0 وP1 مقفولتان، وP2 مسلّمة وبانتظار القبول.";
+  document.getElementById("pctnote").textContent="محسوبة من 10 مراحل، كل مرحلة وزنها متساوٍ، وداخل المرحلة تُقاس بمعايير قبولها. P0 وP1 وP2 مقفولتان، وP3 مسلّمة وبانتظار القبول.";
   var ul=document.getElementById("phases"); ul.innerHTML="";
   DATA.phases.forEach(function(p){
     var st=labels[p.status];
