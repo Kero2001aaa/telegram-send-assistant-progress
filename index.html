@@ -14,7 +14,7 @@ h1{font-size:22px;margin:8px 0 2px}
 .card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;border:1px solid var(--line)}
 .big{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .pct{font-size:40px;font-weight:700;line-height:1}
-.bar{flex:1;min-width:160px;height:12px;background:#eee;border-radius:999px;overflow:hidden}
+.bar{flex:1;min-width:160px;height:14px;background:#eee;border-radius:999px;overflow:hidden}
 .bar>i{display:block;height:100%;background:var(--teal)}
 .meta{color:var(--ink2);font-size:12px}
 h2{font-size:15px;margin:0 0 10px}
@@ -24,7 +24,7 @@ ul.phases li:first-child{border-top:0}
 .pid{font-weight:700;font-size:13px;color:var(--ink2)}
 .ptitle{font-weight:600;font-size:14px}
 .pdesc{color:var(--ink2);font-size:12px}
-.chip{font-size:11px;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.chip{font-size:12px;padding:6px 10px;min-height:40px;display:inline-flex;align-items:center;border-radius:999px;white-space:nowrap}
 .done{background:#e7f2ee;color:#2f6b5b}
 .now{background:#fbf3e2;color:#7a5a12}
 .wait{background:#eef1f4;color:#3c4854}
@@ -93,7 +93,7 @@ footer{color:var(--ink2);font-size:12px;text-align:center;margin-top:8px}
 
 <script>
 var DATA = {
-  updated: "2026-12-25 22:08 بتوقيت القاهرة",
+  updated: "2026-12-25 22:16 بتوقيت القاهرة",
   phases: [
     {id:"P0", title:"المتطلبات والمعمارية", status:"done", desc:"حزمة P0 كاملة + قياس حقيقي لاستضافة Render Free. معتمدة منك 25 ديسمبر.", weight:1},
     {id:"P1", title:"الواجهة والنموذج التفاعلي", status:"done", desc:"نموذج تفاعلي لـ15 شاشة، عربي وإنجليزي، من 360px، بحالات تحميل وفراغ وخطأ ونجاح، وفحص axe-core. مقبول منك 25 ديسمبر.", weight:1},
@@ -102,11 +102,11 @@ var DATA = {
     {id:"P4", title:"مكتبات الصور والنصوص", status:"done", desc:"مكتبة صور ومكتبة نصوص مع فصل الصورة الأصلية عن النص وإعدادات التركيب والناتج. معتمدة منك 25 ديسمبر.", weight:1},
     {id:"P5", title:"محرك التركيب", status:"done", desc:"محرك رسم عربي متصل بتشكيل، التفاف وتصغير خط، محاذاة وموضع وهوامش وخلفية، صورة نهائية بنفس أبعاد الأصل بلا تعديل عليه. معتمد منك 25 ديسمبر، والخطوط اتجمّعت في المستودع بقرارك.", weight:1},
     {id:"P6", title:"محرك الإرسال الجماعي", status:"done", desc:"عشر حالات، طابور دائم بمنع تكرار، عامل باحترام FloodWait، وreconciliation يمنع الإرسال الأعمى. معتمدة 25 ديسمبر — وكل الإرسال mock بقرارك.", weight:1},
-    {id:"P7", title:"الأمان والاستعادة والجودة", status:"now", desc:"دخول بكلمة سر بتشفير PBKDF2 وتوكن موقّع وقفل بعد المحاولات، حماية من Path Traversal وأسماء ملفات خطرة، حد للمعدّل، منع تسريب الأسرار في الـlogs، نسخ احتياطي باستعادة متحققة، و110 اختبار (وحدة/تكامل/E2E/أمان/حمل/شبكة/سلامة بيانات). CI أخضر على فرع p7-security.", weight:0.85},
-    {id:"P8", title:"الإصدار والنشر", status:"wait", desc:"حزمة إصدار جاهزة للتسليم — بدون أي نشر إنتاجي لحد كلمتك.", weight:0},
-    {id:"P9", title:"التشغيل والتحسين", status:"wait", desc:"لم يبدأ.", weight:0}
+    {id:"P7", title:"الأمان والاستعادة والجودة", status:"done", desc:"دخول مشفّر PBKDF2 وتوكن موقّع وقفل محاولات، حماية Path Traversal وأسماء ملفات، حد للمعدّل، منع تسريب الأسرار، ونسخ احتياطي باستعادة متحققة. 110 اختبار. CI أخضر على فرع p7-security.", weight:1},
+    {id:"P8", title:"الإصدار والنشر", status:"done", desc:"حزمة إصدار كاملة: Dockerfile بخطوط Noto، بلوبرنت Render مجاني، /readyz، خطة تراجع، دليل تثبيت وتشغيل، بوابة إصدار، وZIP متحقق بالهاش. مفيش أي نشر إنتاجي.", weight:1},
+    {id:"P9", title:"التشغيل والتحسين", status:"done", desc:"خطة مراقبة وتقارير، وفحص آلي ستاتيكي للموبايل (اكتشف مشكلتين في الصفحة دي بالظبط واتصلحوا). الإرسال الحقيقي والنشر مؤجّلان بكلمة كيروس (ADR-16).", weight:1}
   ],
-  current: {phase:"P7", task:"P7 مسلّمة وبانتظار قبولك — الأمان والاستعادة والجودة، 110 اختبار، CI أخضر على فرع p7-security", last:"P7: الأمان + النسخ الاحتياطي + مصفوفة الجودة", next:"قبولك لـP7 ثم P8: حزمة إصدار للتسليم بدون نشر إنتاجي" },
+  current: {phase:"P9", task:"الحزمة النهائية جاهزة (P0–P9) — 118 اختبار، ZIP متحقق بالهاش، مفيش إرسال حقيقي ولا نشر", last:"P8 + P9: حزمة الإصدار والمراقبة", next:"قرارك: تشغيل حقيقي؟ نشر إنتاجي؟ الاتنين مستنيين كلمتك" },
   decisions: [],
   decided: [
     "لا سقف إرسال داخل البرنامج: أي عدد رسائل وأي حجم حملة (قرارك 25 ديسمبر).",
@@ -124,7 +124,7 @@ function render(){
   var pct=Math.round(got/total*100);
   document.getElementById("pct").textContent=pct+"%";
   document.getElementById("bar").style.width=pct+"%";
-  document.getElementById("pctnote").textContent="محسوبة من 10 مراحل، كل مرحلة وزنها متساوٍ، وداخل المرحلة تُقاس بمعايير قبولها. P0 إلى P6 مقفولتان، وP7 مسلّمة وبانتظار القبول. الإرسال الحقيقي والنشر الإنتاجي مؤجّلان بكلمة كيروس (ADR-16).";
+  document.getElementById("pctnote").textContent="محسوبة من 10 مراحل، كل مرحلة وزنها متساوٍ. المراحل العشر مسلّمة، وP7–P9 بانتظار قبولك. الإرسال الحقيقي والنشر الإنتاجي مؤجّلان بكلمة كيروس (ADR-16).";
   var ul=document.getElementById("phases"); ul.innerHTML="";
   DATA.phases.forEach(function(p){
     var st=labels[p.status];
