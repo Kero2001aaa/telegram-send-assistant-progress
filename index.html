@@ -93,20 +93,20 @@ footer{color:var(--ink2);font-size:12px;text-align:center;margin-top:8px}
 
 <script>
 var DATA = {
-  updated: "2026-12-25 21:26 بتوقيت القاهرة",
+  updated: "2026-12-25 21:39 بتوقيت القاهرة",
   phases: [
     {id:"P0", title:"المتطلبات والمعمارية", status:"done", desc:"حزمة P0 كاملة + قياس حقيقي لاستضافة Render Free. معتمدة منك 25 ديسمبر.", weight:1},
     {id:"P1", title:"الواجهة والنموذج التفاعلي", status:"done", desc:"نموذج تفاعلي لـ15 شاشة، عربي وإنجليزي، من 360px، بحالات تحميل وفراغ وخطأ ونجاح، وفحص axe-core. مقبول منك 25 ديسمبر.", weight:1},
     {id:"P2", title:"المستودع والأساس وCI", status:"done", desc:"المستودع الخاص telegram-send-assistant-instant: هيكل backend/worker/frontend، migrations لـ16 جدول، 7 اختبارات، وCI بأربع وظائف كلها خضراء على فرع p2-scaffold. لا دمج على main ولا نشر.", weight:1},
     {id:"P3", title:"تكامل Telegram", status:"done", desc:"تسجيل دخول ناجح على حسابك، جلسة مشفرة ومُختبرة بعد إعادة التشغيل، 200 محادثة محمّلة ومصنّفة (199 مؤهلة، 189 تقبل صور، 10 نص فقط، 1 بوت)، CI أخضر. معتمدة منك 25 ديسمبر.", weight:1},
-    {id:"P4", title:"مكتبات الصور والنصوص", status:"now", desc:"مكتبة صور (PNG/JPG/WEBP و5MB، أبعاد وصيغة من الملف نفسه، كشف تكرار بالـhash، Tags، بحث، إعادة تسمية، حذف) ومكتبة نصوص (عربي/إنجليزي/Unicode، استيراد من التعليقات، تفعيل/تعطيل، كشف تكرار) وفصل الصورة الأصلية عن النص وإعدادات التركيب والناتج. 27 اختبار وCI أخضر على فرع p4-libraries.", weight:0.85},
-    {id:"P5", title:"محرك التركيب", status:"wait", desc:"لم يبدأ.", weight:0},
+    {id:"P4", title:"مكتبات الصور والنصوص", status:"done", desc:"مكتبة صور ومكتبة نصوص مع فصل الصورة الأصلية عن النص وإعدادات التركيب والناتج. معتمدة منك 25 ديسمبر.", weight:1},
+    {id:"P5", title:"محرك التركيب", status:"now", desc:"محرك رسم عربي متصل بتشكيل (Raqm/HarfBuzz)، التفاف تلقائي وتصغير خط، محاذاة وموضع وهوامش وخلفية، صورة نهائية بنفس أبعاد الأصل بلا تعديل عليه ولا ملفات مؤقتة. 27 اختبار وCI أخضر على فرع p5-composer، و3 نماذج جاهزة للمراجعة.", weight:0.85},
     {id:"P6", title:"محرك الإرسال الجماعي", status:"wait", desc:"لم يبدأ. لا إرسال حقيقي قبل موافقة مستقلة.", weight:0},
     {id:"P7", title:"الأمان والاستعادة والجودة", status:"wait", desc:"لم يبدأ.", weight:0},
     {id:"P8", title:"الإصدار والنشر", status:"wait", desc:"لم يبدأ. لا نشر إنتاجي قبل موافقة مستقلة.", weight:0},
     {id:"P9", title:"التشغيل والتحسين", status:"wait", desc:"لم يبدأ.", weight:0}
   ],
-  current: {phase:"P4", task:"P4 مسلّمة وبانتظار قبولك — مكتبات الصور والنصوص جاهزة، 27 اختبار، CI أخضر على فرع p4-libraries", last:"P4: المكتبات + فصل الأجزاء + CI أخضر", next:"قبولك لـP4 ثم P5 (محرك التركيب)"},
+  current: {phase:"P5", task:"P5 مسلّمة وبانتظار قبولك — محرك التركيب جاهز و3 نماذج صور مركّبة للمراجعة، CI أخضر على فرع p5-composer", last:"P5: محرك التركيب + 3 نماذج + CI أخضر", next:"قبولك لـP5 ثم P6 (محرك الإرسال الجماعي، mock فقط)"},
   decisions: [],
   decided: [
     "لا سقف إرسال داخل البرنامج: أي عدد رسائل وأي حجم حملة (قرارك 25 ديسمبر).",
@@ -124,7 +124,7 @@ function render(){
   var pct=Math.round(got/total*100);
   document.getElementById("pct").textContent=pct+"%";
   document.getElementById("bar").style.width=pct+"%";
-  document.getElementById("pctnote").textContent="محسوبة من 10 مراحل، كل مرحلة وزنها متساوٍ، وداخل المرحلة تُقاس بمعايير قبولها. P0 وP1 وP2 وP3 مقفولتان، وP4 مسلّمة وبانتظار القبول.";
+  document.getElementById("pctnote").textContent="محسوبة من 10 مراحل، كل مرحلة وزنها متساوٍ، وداخل المرحلة تُقاس بمعايير قبولها. P0 إلى P4 مقفولتان، وP5 مسلّمة وبانتظار القبول.";
   var ul=document.getElementById("phases"); ul.innerHTML="";
   DATA.phases.forEach(function(p){
     var st=labels[p.status];
