@@ -69,7 +69,13 @@ footer{color:var(--ink2);font-size:12px;text-align:center;margin-top:8px}
 
   <div class="card">
     <h2>قرارات مستنية منك</h2>
+    <p class="meta" id="nodec" style="margin:0">لا يوجد قرار معلّق الآن. كل القرارات محسومة.</p>
     <ol class="dec" id="decisions"></ol>
+  </div>
+
+  <div class="card">
+    <h2>قرارات محسومة</h2>
+    <ol class="dec" id="decided"></ol>
   </div>
 
   <div class="card">
@@ -87,11 +93,11 @@ footer{color:var(--ink2);font-size:12px;text-align:center;margin-top:8px}
 
 <script>
 var DATA = {
-  updated: "2026-12-25 17:45 بتوقيت القاهرة",
+  updated: "2026-12-25 18:10 بتوقيت القاهرة",
   phases: [
     {id:"P0", title:"المتطلبات والمعمارية", status:"done", desc:"حزمة P0 كاملة + قياس حقيقي لاستضافة Render Free. معتمدة منك 25 ديسمبر.", weight:1},
-    {id:"P1", title:"الواجهة والنموذج التفاعلي", status:"now", desc:"نموذج تفاعلي لـ15 شاشة، عربي وإنجليزي، من 360px، بحالات تحميل وفراغ وخطأ ونجاح، وفحص axe-core. جاهز للقبول.", weight:0.8},
-    {id:"P2", title:"المستودع والأساس وCI", status:"wait", desc:"لم يبدأ. يحتاج موافقتك على إنشاء المستودع الخاص telegram-send-assistant-instant.", weight:0},
+    {id:"P1", title:"الواجهة والنموذج التفاعلي", status:"done", desc:"نموذج تفاعلي لـ15 شاشة، عربي وإنجليزي، من 360px، بحالات تحميل وفراغ وخطأ ونجاح، وفحص axe-core. مقبول منك 25 ديسمبر.", weight:1},
+    {id:"P2", title:"المستودع والأساس وCI", status:"now", desc:"المستودع الخاص telegram-send-assistant-instant موجود، والهيكل والـschema والاختبارات وCI على فرع p2-foundation. لا دمج على main.", weight:0.6},
     {id:"P3", title:"تكامل Telegram", status:"wait", desc:"لم يبدأ. يحتاج تسجيل دخول منك (QR أو كود + 2FA) وبيانات API.", weight:0},
     {id:"P4", title:"مكتبات الصور والنصوص", status:"wait", desc:"لم يبدأ.", weight:0},
     {id:"P5", title:"محرك التركيب", status:"wait", desc:"لم يبدأ.", weight:0},
@@ -100,14 +106,15 @@ var DATA = {
     {id:"P8", title:"الإصدار والنشر", status:"wait", desc:"لم يبدأ. لا نشر إنتاجي قبل موافقة مستقلة.", weight:0},
     {id:"P9", title:"التشغيل والتحسين", status:"wait", desc:"لم يبدأ.", weight:0}
   ],
-  current: {phase:"P1", task:"تسليم النموذج التفاعلي للقبول، وبعده تجهيز P2", last:"حزمة P0 معتمدة + صفحة المتابعة هذه", next:"اعتمادك للنموذج ثم إنشاء المستودع الخاص"},
-  decisions: [
-    "سقف الإرسال اليومي: 100 أم 200 أم 500 مستلم في اليوم؟ (المقترح 200)",
-    "هل حساب Telegram عليه تحقق بخطوتين (2FA)؟ يلزم معرفته قبل P3.",
-    "تطبيق API مستقل باسم المنتج أم استخدام التطبيق الحالي؟ (المقترح مستقل)",
-    "قاعدة منع التكرار داخل الحملة: منع مطلق أم السماح عند نقص المكتبة؟",
-    "إنشاء المستودع الخاص telegram-send-assistant-instant الآن أم بعد اعتماد النموذج؟",
-    "فتح لينك النموذج لأي شخص بالرابط أم يبقى لك وحدك؟"
+  current: {phase:"P2", task:"إغلاق معايير قبول P2 على فرع p2-foundation (الهيكل، migrations، الاختبارات، CI)", last:"P0 مقفولة + P1 مقبولة", next:"تشغيل CI أخضر ثم تسليم P2 للقبول قبل P3"},
+  decisions: [],
+  decided: [
+    "لا سقف إرسال داخل البرنامج: أي عدد رسائل وأي حجم حملة (قرارك 25 ديسمبر).",
+    "لا تحقق بخطوتين في التطبيق: الدخول بكلمة سر فقط (قرارك 25 ديسمبر).",
+    "التعامل مع FloodWait وحدود Telegram يبقى: انتظار منظم وإعادة محاولة موثقة — حماية للحساب لا سقف.",
+    "منع التكرار داخل الحملة: منع حتى نفاد المكتبة ثم تكرار موثق.",
+    "تطبيق API مستقل باسم المنتج.",
+    "المستودع الخاص أُنشئ فعليًا: telegram-send-assistant-instant."
   ]
 };
 var labels = {done:["خلصت","done"], now:["شغالة","now"], wait:["مستنية","wait"]};
@@ -117,7 +124,7 @@ function render(){
   var pct=Math.round(got/total*100);
   document.getElementById("pct").textContent=pct+"%";
   document.getElementById("bar").style.width=pct+"%";
-  document.getElementById("pctnote").textContent="محسوبة من 10 مراحل، كل مرحلة وزنها متساوٍ، وداخل المرحلة تُقاس بمعايير قبولها. P0 مكتملة، P1 منجزة بانتظار قبولك.";
+  document.getElementById("pctnote").textContent="محسوبة من 10 مراحل، كل مرحلة وزنها متساوٍ، وداخل المرحلة تُقاس بمعايير قبولها. P0 وP1 مكتملتان، وP2 قيد الإغلاق.";
   var ul=document.getElementById("phases"); ul.innerHTML="";
   DATA.phases.forEach(function(p){
     var st=labels[p.status];
@@ -131,6 +138,9 @@ function render(){
   document.getElementById("next").textContent=DATA.current.next;
   var ol=document.getElementById("decisions"); ol.innerHTML="";
   DATA.decisions.forEach(function(d){ var li=document.createElement("li"); li.textContent=d; ol.appendChild(li); });
+  if(!DATA.decisions.length){ var n=document.getElementById("nodec"); if(n) n.style.display="block"; }
+  var dl=document.getElementById("decided"); dl.innerHTML="";
+  DATA.decided.forEach(function(d){ var li=document.createElement("li"); li.textContent=d; dl.appendChild(li); });
   document.getElementById("updated").textContent=DATA.updated;
 }
 function reload(){ location.href = location.pathname + "?t=" + Date.now(); }
