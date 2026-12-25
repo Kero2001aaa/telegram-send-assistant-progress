@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقدّم Telegram Send Assistant - instant</title>
+<style>
+:root{--ink:#251f21;--ink2:#585254;--line:#eae9ea;--sand:#f4efec;--teal:#73a89a;--red:#ed313e;--amber:#b8860b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;margin:8px 0 2px}
+.sub{color:var(--ink2);font-size:13px;margin:0 0 16px}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;border:1px solid var(--line)}
+.big{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pct{font-size:40px;font-weight:700;line-height:1}
+.bar{flex:1;min-width:160px;height:12px;background:#eee;border-radius:999px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--teal)}
+.meta{color:var(--ink2);font-size:12px}
+h2{font-size:15px;margin:0 0 10px}
+ul.phases{list-style:none;margin:0;padding:0}
+ul.phases li{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+ul.phases li:first-child{border-top:0}
+.pid{font-weight:700;font-size:13px;color:var(--ink2)}
+.ptitle{font-weight:600;font-size:14px}
+.pdesc{color:var(--ink2);font-size:12px}
+.chip{font-size:11px;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.done{background:#e7f2ee;color:#2f6b5b}
+.now{background:#fbf3e2;color:#7a5a12}
+.wait{background:#eef1f4;color:#3c4854}
+.kv{display:grid;grid-template-columns:1fr;gap:8px}
+.kv div{background:var(--sand);border-radius:10px;padding:10px 12px;font-size:13px}
+.kv b{display:block;font-size:12px;color:var(--ink2);font-weight:600;margin-bottom:2px}
+ol.dec{margin:0;padding-inline-start:20px;font-size:13px}
+ol.dec li{margin-bottom:6px}
+button{font:inherit;font-size:13px;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+footer{color:var(--ink2);font-size:12px;text-align:center;margin-top:8px}
+@media(min-width:640px){.kv{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Telegram Send Assistant - instant</h1>
+  <p class="sub">متابعة تنفيذ الخطة P0–P9 · مجاني بالكامل · حساب Telegram شخصي عبر Telethon</p>
+
+  <div class="card">
+    <div class="big">
+      <div class="pct" id="pct">—</div>
+      <div class="bar"><i id="bar" style="width:0%"></i></div>
+    </div>
+    <p class="meta" id="pctnote">—</p>
+  </div>
+
+  <div class="card">
+    <h2>المراحل</h2>
+    <ul class="phases" id="phases"></ul>
+  </div>
+
+  <div class="card">
+    <h2>المهمة الحالية</h2>
+    <div class="kv">
+      <div><b>المرحلة</b><span id="curphase">—</span></div>
+      <div><b>ما يجري الآن</b><span id="curtask">—</span></div>
+      <div><b>آخر إنجاز</b><span id="lastdone">—</span></div>
+      <div><b>التالي</b><span id="next">—</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>قرارات مستنية منك</h2>
+    <ol class="dec" id="decisions"></ol>
+  </div>
+
+  <div class="card">
+    <div class="big">
+      <div>
+        <h2 style="margin-bottom:4px">آخر تحديث</h2>
+        <p class="meta" id="updated" style="margin:0">—</p>
+      </div>
+      <div style="margin-inline-start:auto"><button class="primary" onclick="reload()">تحديث</button></div>
+    </div>
+  </div>
+
+  <footer>صفحة ثابتة مجانية على GitHub Pages · تُحدَّث مع كل مرحلة تُقفل</footer>
+</div>
+
+<script>
+var DATA = {
+  updated: "2026-12-25 17:45 بتوقيت القاهرة",
+  phases: [
+    {id:"P0", title:"المتطلبات والمعمارية", status:"done", desc:"حزمة P0 كاملة + قياس حقيقي لاستضافة Render Free. معتمدة منك 25 ديسمبر.", weight:1},
+    {id:"P1", title:"الواجهة والنموذج التفاعلي", status:"now", desc:"نموذج تفاعلي لـ15 شاشة، عربي وإنجليزي، من 360px، بحالات تحميل وفراغ وخطأ ونجاح، وفحص axe-core. جاهز للقبول.", weight:0.8},
+    {id:"P2", title:"المستودع والأساس وCI", status:"wait", desc:"لم يبدأ. يحتاج موافقتك على إنشاء المستودع الخاص telegram-send-assistant-instant.", weight:0},
+    {id:"P3", title:"تكامل Telegram", status:"wait", desc:"لم يبدأ. يحتاج تسجيل دخول منك (QR أو كود + 2FA) وبيانات API.", weight:0},
+    {id:"P4", title:"مكتبات الصور والنصوص", status:"wait", desc:"لم يبدأ.", weight:0},
+    {id:"P5", title:"محرك التركيب", status:"wait", desc:"لم يبدأ.", weight:0},
+    {id:"P6", title:"محرك الإرسال الجماعي", status:"wait", desc:"لم يبدأ. لا إرسال حقيقي قبل موافقة مستقلة.", weight:0},
+    {id:"P7", title:"الأمان والاستعادة والجودة", status:"wait", desc:"لم يبدأ.", weight:0},
+    {id:"P8", title:"الإصدار والنشر", status:"wait", desc:"لم يبدأ. لا نشر إنتاجي قبل موافقة مستقلة.", weight:0},
+    {id:"P9", title:"التشغيل والتحسين", status:"wait", desc:"لم يبدأ.", weight:0}
+  ],
+  current: {phase:"P1", task:"تسليم النموذج التفاعلي للقبول، وبعده تجهيز P2", last:"حزمة P0 معتمدة + صفحة المتابعة هذه", next:"اعتمادك للنموذج ثم إنشاء المستودع الخاص"},
+  decisions: [
+    "سقف الإرسال اليومي: 100 أم 200 أم 500 مستلم في اليوم؟ (المقترح 200)",
+    "هل حساب Telegram عليه تحقق بخطوتين (2FA)؟ يلزم معرفته قبل P3.",
+    "تطبيق API مستقل باسم المنتج أم استخدام التطبيق الحالي؟ (المقترح مستقل)",
+    "قاعدة منع التكرار داخل الحملة: منع مطلق أم السماح عند نقص المكتبة؟",
+    "إنشاء المستودع الخاص telegram-send-assistant-instant الآن أم بعد اعتماد النموذج؟",
+    "فتح لينك النموذج لأي شخص بالرابط أم يبقى لك وحدك؟"
+  ]
+};
+var labels = {done:["خلصت","done"], now:["شغالة","now"], wait:["مستنية","wait"]};
+function render(){
+  var total=0, got=0;
+  DATA.phases.forEach(function(p){ total+=10; got+=10*(p.weight||0); });
+  var pct=Math.round(got/total*100);
+  document.getElementById("pct").textContent=pct+"%";
+  document.getElementById("bar").style.width=pct+"%";
+  document.getElementById("pctnote").textContent="محسوبة من 10 مراحل، كل مرحلة وزنها متساوٍ، وداخل المرحلة تُقاس بمعايير قبولها. P0 مكتملة، P1 منجزة بانتظار قبولك.";
+  var ul=document.getElementById("phases"); ul.innerHTML="";
+  DATA.phases.forEach(function(p){
+    var st=labels[p.status];
+    var li=document.createElement("li");
+    li.innerHTML='<div class="pid">'+p.id+'</div><div><div class="ptitle">'+p.title+'</div><div class="pdesc">'+p.desc+'</div></div><div class="chip '+st[1]+'">'+st[0]+'</div>';
+    ul.appendChild(li);
+  });
+  document.getElementById("curphase").textContent=DATA.current.phase;
+  document.getElementById("curtask").textContent=DATA.current.task;
+  document.getElementById("lastdone").textContent=DATA.current.last;
+  document.getElementById("next").textContent=DATA.current.next;
+  var ol=document.getElementById("decisions"); ol.innerHTML="";
+  DATA.decisions.forEach(function(d){ var li=document.createElement("li"); li.textContent=d; ol.appendChild(li); });
+  document.getElementById("updated").textContent=DATA.updated;
+}
+function reload(){ location.href = location.pathname + "?t=" + Date.now(); }
+render();
+</script>
+</body>
+</html>
